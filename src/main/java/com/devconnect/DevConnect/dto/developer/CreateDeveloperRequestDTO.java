@@ -3,6 +3,12 @@ package com.devconnect.DevConnect.dto.developer;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
 
+import java.util.List;
+
+/**
+ * Request DTO for creating a new Developer profile.
+ * Server-controlled fields (developerId, createdAt, updatedAt) are excluded.
+ */
 public class CreateDeveloperRequestDTO {
 
     @NotBlank(message = "Name is required and must not be blank")
@@ -32,13 +38,9 @@ public class CreateDeveloperRequestDTO {
     @URL(message = "Please enter a valid URL")
     private String linkedInUrl;
 
-    @NotNull(message = "Years of experience is required")
-    @Min(value = 0, message = "Years of experience cannot be negative")
-    @Max(value = 60, message = "Years of experience cannot exceed 60")
-    private Double yearsOfExperience;
+    private List<Long> skillIds;
 
     public CreateDeveloperRequestDTO() {}
-
 
     public String getName() {
         return name;
@@ -88,11 +90,11 @@ public class CreateDeveloperRequestDTO {
         this.linkedInUrl = linkedInUrl;
     }
 
-    public Double getYearsOfExperience() {
-        return yearsOfExperience;
+    public List<Long> getSkillIds() {
+        return skillIds;
     }
 
-    public void setYearsOfExperience(Double yearsOfExperience) {
-        this.yearsOfExperience = yearsOfExperience;
+    public void setSkillIds(List<Long> skillIds) {
+        this.skillIds = skillIds;
     }
 }

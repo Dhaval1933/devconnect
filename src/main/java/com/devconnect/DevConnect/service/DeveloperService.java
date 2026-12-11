@@ -2,27 +2,22 @@ package com.devconnect.DevConnect.service;
 
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponse;
-import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequestDTO;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface DeveloperService {
 
-    /*
+    List<DeveloperResponse> getAllDevelopers();
 
-     */
-    public List<Developer> getAllDevelopers();
+    DeveloperResponse getDeveloperById(Long developerId);
 
+    List<DeveloperResponse> getDevelopersBySkill(String skill, String name, int count);
 
-    public Optional<Developer> getDeveloperById(Long developerId);
+    DeveloperResponse createDeveloper(CreateDeveloperRequestDTO createDeveloperRequestDTO);
 
-    public List<Developer> getDevelopersBySkill(String skill);
+    DeveloperResponse replaceDeveloper(Long developerId, UpdateDeveloperRequestDTO updateDeveloperRequestDTO);
 
-    public DeveloperResponse createDeveloper(
-            CreateDeveloperRequestDTO createDeveloperRequestDTO);
-
-
-
-
+    DeveloperResponse updateDeveloper(Long developerId, PatchDeveloperRequestDTO patchDeveloperRequestDTO);
 }
